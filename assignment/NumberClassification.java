@@ -9,19 +9,17 @@ public class NumberClassification {
         int[] numbers = new int[count];
         System.out.println("Enter " + numbers.length + " integers:");
         for (int i = 0; i < numbers.length; i++) {
-            if (!input.hasNextInt()) {
-                System.err.println("Invalid or missing input. Enter a whole number.");
-                input.close();
-                return;
-            }
             numbers[i] = input.nextInt();
         }
 
         // Check parity only for positive numbers.
         for (int number : numbers) {
             if (number > 0) {
-                String parity = number % 2 == 0 ? "even" : "odd";
-                System.out.println(number + " is positive and " + parity);
+                if (number % 2 == 0) {
+                    System.out.println(number + " is positive and even");
+                } else {
+                    System.out.println(number + " is positive and odd");
+                }
             } else if (number < 0) {
                 System.out.println(number + " is negative");
             } else {

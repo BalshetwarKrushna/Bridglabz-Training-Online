@@ -1,4 +1,3 @@
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class NumberFactors {
@@ -7,11 +6,6 @@ public class NumberFactors {
 
         // Validate the upper limit before allocating arrays.
         System.out.print("Enter a positive integer: ");
-        if (!input.hasNextInt()) {
-            System.err.println("Invalid or missing input. Enter a whole number.");
-            input.close();
-            return;
-        }
         int number = input.nextInt();
         if (number <= 0) {
             System.err.println("Invalid input. Enter a positive integer.");
@@ -44,7 +38,14 @@ public class NumberFactors {
         }
 
         // Display only the factors found.
-        System.out.println("Factors: " + Arrays.toString(Arrays.copyOf(factors, count)));
+        System.out.print("Factors: [");
+        for (int i = 0; i < count; i++) {
+            if (i > 0) {
+                System.out.print(", ");
+            }
+            System.out.print(factors[i]);
+        }
+        System.out.println("]");
         input.close();
     }
 }

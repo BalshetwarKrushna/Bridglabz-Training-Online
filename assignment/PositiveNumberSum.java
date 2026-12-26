@@ -1,4 +1,3 @@
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class PositiveNumberSum {
@@ -11,11 +10,6 @@ public class PositiveNumberSum {
         int count = 0;
         System.out.println("Enter up to " + capacity + " numbers. Use 0 or a negative number to stop.");
         while (true) {
-            if (!input.hasNextDouble()) {
-                System.err.println("Invalid or missing input. Enter a decimal number.");
-                input.close();
-                return;
-            }
             double value = input.nextDouble();
             if (!Double.isFinite(value)) {
                 System.err.println("Enter a finite number.");
@@ -41,7 +35,14 @@ public class PositiveNumberSum {
             input.close();
             return;
         }
-        System.out.println("Numbers: " + Arrays.toString(Arrays.copyOf(values, count)));
+        System.out.print("Numbers: [");
+        for (int i = 0; i < count; i++) {
+            if (i > 0) {
+                System.out.print(", ");
+            }
+            System.out.print(values[i]);
+        }
+        System.out.println("]");
         System.out.println("Total: " + total);
         input.close();
     }

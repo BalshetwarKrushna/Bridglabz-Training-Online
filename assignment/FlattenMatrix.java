@@ -7,17 +7,7 @@ public class FlattenMatrix {
 
         // Check the dimensions and the size of the resulting array.
         System.out.println("Enter rows and columns:");
-        if (!input.hasNextInt()) {
-            System.err.println("Invalid or missing input. Enter a whole number.");
-            input.close();
-            return;
-        }
         int rows = input.nextInt();
-        if (!input.hasNextInt()) {
-            System.err.println("Invalid or missing input. Enter a whole number.");
-            input.close();
-            return;
-        }
         int columns = input.nextInt();
         if (rows <= 0 || columns <= 0) {
             System.err.println("Rows and columns must be positive.");
@@ -36,11 +26,6 @@ public class FlattenMatrix {
         System.out.println("Enter " + size + " integers:");
         for (int row = 0; row < matrix.length; row++) {
             for (int col = 0; col < matrix[row].length; col++) {
-                if (!input.hasNextInt()) {
-                    System.err.println("Invalid or missing input. Enter a whole number.");
-                    input.close();
-                    return;
-                }
                 matrix[row][col] = input.nextInt();
             }
         }

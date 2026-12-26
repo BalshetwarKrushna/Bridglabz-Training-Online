@@ -6,11 +6,6 @@ public class FizzBuzz {
 
         // Validate the upper limit before allocating arrays.
         System.out.print("Enter a positive integer: ");
-        if (!input.hasNextInt()) {
-            System.err.println("Invalid or missing input. Enter a whole number.");
-            input.close();
-            return;
-        }
         int number = input.nextInt();
         if (number <= 0) {
             System.err.println("Invalid input. Enter a positive integer.");

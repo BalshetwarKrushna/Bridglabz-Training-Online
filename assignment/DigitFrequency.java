@@ -5,11 +5,14 @@ public class DigitFrequency {
         Scanner input = new Scanner(System.in);
 
         System.out.print("Enter a whole number: ");
-        if (!input.hasNext("[0-9]+")) {
-            System.out.println("Invalid number.");
-            return;
-        }
         String number = input.next();
+        for (int i = 0; i < number.length(); i++) {
+            char digit = number.charAt(i);
+            if (digit < '0' || digit > '9') {
+                System.out.println("Invalid number.");
+                return;
+            }
+        }
 
         int count = number.length();
         int[] digits = new int[count];

@@ -10,8 +10,17 @@ public class Friends {
 
         for (int i = 0; i < names.length; i++) {
             System.out.println("Enter age and height in cm for " + names[i]);
-            age[i] = readAge(input);
-            height[i] = readPositive(input);
+            age[i] = input.nextInt();
+            while (age[i] <= 0) {
+                System.out.print("Enter a positive value: ");
+                age[i] = input.nextInt();
+            }
+
+            height[i] = input.nextDouble();
+            while (height[i] <= 0) {
+                System.out.print("Enter a positive value: ");
+                height[i] = input.nextDouble();
+            }
         }
 
         int youngest = age[0];
@@ -35,41 +44,5 @@ public class Friends {
             }
         }
         input.close();
-    }
-
-    static int readAge(Scanner input) {
-        while (true) {
-            if (!input.hasNext()) {
-                System.out.println("Missing input.");
-                System.exit(1);
-            }
-            if (input.hasNextInt()) {
-                int value = input.nextInt();
-                if (value > 0) {
-                    return value;
-                }
-            } else {
-                input.next();
-            }
-            System.out.println("Enter a positive whole number:");
-        }
-    }
-
-    static double readPositive(Scanner input) {
-        while (true) {
-            if (!input.hasNext()) {
-                System.out.println("Missing input.");
-                System.exit(1);
-            }
-            if (input.hasNextDouble()) {
-                double value = input.nextDouble();
-                if (Double.isFinite(value) && value > 0) {
-                    return value;
-                }
-            } else {
-                input.next();
-            }
-            System.out.println("Enter a positive number:");
-        }
     }
 }

@@ -5,10 +5,6 @@ public class TeamBMI {
         Scanner input = new Scanner(System.in);
 
         System.out.print("Enter number of people: ");
-        if (!input.hasNextInt()) {
-            System.out.println("Enter a positive whole number.");
-            return;
-        }
         int n = input.nextInt();
         if (n <= 0) {
             System.out.println("Count must be positive.");
@@ -22,8 +18,18 @@ public class TeamBMI {
 
         for (int i = 0; i < n; i++) {
             System.out.println("Person " + (i + 1) + " - enter weight in kg and height in metres:");
-            weight[i] = readPositive(input);
-            height[i] = readPositive(input);
+            weight[i] = input.nextDouble();
+            while (weight[i] <= 0) {
+                System.out.print("Enter a positive value: ");
+                weight[i] = input.nextDouble();
+            }
+
+            height[i] = input.nextDouble();
+            while (height[i] <= 0) {
+                System.out.print("Enter a positive value: ");
+                height[i] = input.nextDouble();
+            }
+
             bmi[i] = weight[i] / (height[i] * height[i]);
 
             // Adult BMI categories
@@ -44,23 +50,5 @@ public class TeamBMI {
                     i + 1, height[i], weight[i], bmi[i], status[i]);
         }
         input.close();
-    }
-
-    static double readPositive(Scanner input) {
-        while (true) {
-            if (!input.hasNext()) {
-                System.out.println("Missing input.");
-                System.exit(1);
-            }
-            if (input.hasNextDouble()) {
-                double value = input.nextDouble();
-                if (Double.isFinite(value) && value > 0) {
-                    return value;
-                }
-            } else {
-                input.next();
-            }
-            System.out.println("Enter a positive number:");
-        }
     }
 }

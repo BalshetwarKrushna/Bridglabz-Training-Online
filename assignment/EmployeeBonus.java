@@ -12,8 +12,8 @@ public class EmployeeBonus {
 
         for (int i = 0; i < salary.length; i++) {
             System.out.println("Employee " + (i + 1) + " - enter salary and years of service:");
-            salary[i] = readValue(input);
-            years[i] = readValue(input);
+            salary[i] = input.nextDouble();
+            years[i] = input.nextDouble();
 
             if (salary[i] <= 0 || years[i] < 0) {
                 System.out.println("Invalid salary or years. Enter both again.");
@@ -44,23 +44,5 @@ public class EmployeeBonus {
         System.out.printf("Total bonus: %.2f%n", totalBonus);
         System.out.printf("Total new salary: %.2f%n", totalNewSalary);
         input.close();
-    }
-
-    static double readValue(Scanner input) {
-        while (true) {
-            if (!input.hasNext()) {
-                System.out.println("Missing input.");
-                System.exit(1);
-            }
-            if (input.hasNextDouble()) {
-                double value = input.nextDouble();
-                if (Double.isFinite(value)) {
-                    return value;
-                }
-            } else {
-                input.next();
-            }
-            System.out.println("Enter a valid number:");
-        }
     }
 }

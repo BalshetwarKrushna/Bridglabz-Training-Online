@@ -9,11 +9,6 @@ public class MeanPlayerHeight {
         double[] heights = new double[teamSize];
         System.out.println("Enter " + heights.length + " player heights in cm:");
         for (int i = 0; i < heights.length; i++) {
-            if (!input.hasNextDouble()) {
-                System.err.println("Invalid or missing input. Enter a decimal number.");
-                input.close();
-                return;
-            }
             heights[i] = input.nextDouble();
             if (!Double.isFinite(heights[i]) || heights[i] <= 0) {
                 System.err.println("Height must be a positive, finite number.");

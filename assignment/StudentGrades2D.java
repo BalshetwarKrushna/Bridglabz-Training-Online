@@ -5,10 +5,6 @@ public class StudentGrades2D {
         Scanner input = new Scanner(System.in);
 
         System.out.print("Enter number of students: ");
-        if (!input.hasNextInt()) {
-            System.out.println("Enter a positive whole number.");
-            return;
-        }
         int n = input.nextInt();
         if (n <= 0) {
             System.out.println("Count must be positive.");
@@ -22,9 +18,13 @@ public class StudentGrades2D {
 
         for (int i = 0; i < n; i++) {
             System.out.println("Student " + (i + 1) + " - enter physics, chemistry and maths marks:");
-            marks[i][0] = readMark(input);
-            marks[i][1] = readMark(input);
-            marks[i][2] = readMark(input);
+            for (int j = 0; j < marks[i].length; j++) {
+                marks[i][j] = input.nextInt();
+                while (marks[i][j] < 0 || marks[i][j] > 100) {
+                    System.out.print("Enter marks between 0 and 100: ");
+                    marks[i][j] = input.nextInt();
+                }
+            }
 
             // Each subject is out of 100.
             int total = marks[i][0] + marks[i][1] + marks[i][2];
@@ -51,23 +51,5 @@ public class StudentGrades2D {
                     i + 1, marks[i][0], marks[i][1], marks[i][2], percentage[i], grade[i]);
         }
         input.close();
-    }
-
-    static int readMark(Scanner input) {
-        while (true) {
-            if (!input.hasNext()) {
-                System.out.println("Missing input.");
-                System.exit(1);
-            }
-            if (input.hasNextInt()) {
-                int value = input.nextInt();
-                if (value >= 0 && value <= 100) {
-                    return value;
-                }
-            } else {
-                input.next();
-            }
-            System.out.println("Enter marks from 0 to 100:");
-        }
     }
 }

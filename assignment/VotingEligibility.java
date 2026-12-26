@@ -10,11 +10,6 @@ public class VotingEligibility {
         int[] ages = new int[studentCount];
         System.out.println("Enter " + ages.length + " student ages:");
         for (int i = 0; i < ages.length; i++) {
-            if (!input.hasNextInt()) {
-                System.err.println("Invalid or missing input. Enter a whole number.");
-                input.close();
-                return;
-            }
             ages[i] = input.nextInt();
         }
 

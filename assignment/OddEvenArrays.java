@@ -1,4 +1,3 @@
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class OddEvenArrays {
@@ -7,11 +6,6 @@ public class OddEvenArrays {
 
         // Validate the upper limit before allocating arrays.
         System.out.print("Enter a positive integer: ");
-        if (!input.hasNextInt()) {
-            System.err.println("Invalid or missing input. Enter a whole number.");
-            input.close();
-            return;
-        }
         int number = input.nextInt();
         if (number <= 0) {
             System.err.println("Invalid input. Enter a positive integer.");
@@ -37,8 +31,22 @@ public class OddEvenArrays {
         }
 
         // Omit unused slots when printing.
-        System.out.println("Odd: " + Arrays.toString(Arrays.copyOf(odd, oddCount)));
-        System.out.println("Even: " + Arrays.toString(Arrays.copyOf(even, evenCount)));
+        System.out.print("Odd: [");
+        for (int i = 0; i < oddCount; i++) {
+            if (i > 0) {
+                System.out.print(", ");
+            }
+            System.out.print(odd[i]);
+        }
+        System.out.println("]");
+        System.out.print("Even: [");
+        for (int i = 0; i < evenCount; i++) {
+            if (i > 0) {
+                System.out.print(", ");
+            }
+            System.out.print(even[i]);
+        }
+        System.out.println("]");
         input.close();
     }
 }

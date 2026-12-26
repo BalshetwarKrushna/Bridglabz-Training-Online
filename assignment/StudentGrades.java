@@ -5,10 +5,6 @@ public class StudentGrades {
         Scanner input = new Scanner(System.in);
 
         System.out.print("Enter number of students: ");
-        if (!input.hasNextInt()) {
-            System.out.println("Enter a positive whole number.");
-            return;
-        }
         int n = input.nextInt();
         if (n <= 0) {
             System.out.println("Count must be positive.");
@@ -23,9 +19,23 @@ public class StudentGrades {
 
         for (int i = 0; i < n; i++) {
             System.out.println("Student " + (i + 1) + " - enter physics, chemistry and maths marks:");
-            physics[i] = readMark(input);
-            chemistry[i] = readMark(input);
-            maths[i] = readMark(input);
+            physics[i] = input.nextInt();
+            while (physics[i] < 0 || physics[i] > 100) {
+                System.out.print("Enter marks between 0 and 100: ");
+                physics[i] = input.nextInt();
+            }
+
+            chemistry[i] = input.nextInt();
+            while (chemistry[i] < 0 || chemistry[i] > 100) {
+                System.out.print("Enter marks between 0 and 100: ");
+                chemistry[i] = input.nextInt();
+            }
+
+            maths[i] = input.nextInt();
+            while (maths[i] < 0 || maths[i] > 100) {
+                System.out.print("Enter marks between 0 and 100: ");
+                maths[i] = input.nextInt();
+            }
 
             // Each subject is out of 100.
             int total = physics[i] + chemistry[i] + maths[i];
@@ -52,23 +62,5 @@ public class StudentGrades {
                     i + 1, physics[i], chemistry[i], maths[i], percentage[i], grade[i]);
         }
         input.close();
-    }
-
-    static int readMark(Scanner input) {
-        while (true) {
-            if (!input.hasNext()) {
-                System.out.println("Missing input.");
-                System.exit(1);
-            }
-            if (input.hasNextInt()) {
-                int value = input.nextInt();
-                if (value >= 0 && value <= 100) {
-                    return value;
-                }
-            } else {
-                input.next();
-            }
-            System.out.println("Enter marks from 0 to 100:");
-        }
     }
 }
